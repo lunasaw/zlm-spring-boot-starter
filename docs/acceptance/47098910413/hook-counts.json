@@ -1,0 +1,11 @@
+{
+  "/on_flow_report": 7,
+  "/on_play": 7,
+  "/on_publish": 1,
+  "/on_record_mp4": 4,
+  "/on_record_ts": 18,
+  "/on_server_exited": 1,
+  "/on_server_keepalive": 16,
+  "/on_server_started": 1,
+  "/on_stream_changed": 30
+}
