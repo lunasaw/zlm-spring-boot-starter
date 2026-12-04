@@ -869,6 +869,33 @@ public class ZlmRestService {
         return executeApiCall(host, secret, ApiConstants.LOGOUT, new HashMap<>(), new TypeReference<ServerResponse<String>>() {});
     }
 
+    /** Pause or resume an existing pull proxy. */
+    public static ServerResponse<Void> pauseStream(String host, String secret, String vhost, String app, String stream, boolean pause) {
+        return controlProxy(host, secret, ApiConstants.PAUSE_STREAM, vhost, app, stream, "pause", pause);
+    }
+
+    /** Seek an existing pull proxy to a millisecond offset. The source must support seeking. */
+    public static ServerResponse<Void> seekStream(String host, String secret, String vhost, String app, String stream, long position) {
+        if (position < 0 || position > 0xffffffffL) {
+            throw new IllegalArgumentException("position must be an unsigned 32-bit millisecond offset");
+        }
+        return controlProxy(host, secret, ApiConstants.SEEK_STREAM, vhost, app, stream, "position", position);
+    }
+
+    /** Change a pull proxy's playback speed. The source must support speed changes. */
+    public static ServerResponse<Void> setStreamSpeed(String host, String secret, String vhost, String app, String stream, float speed) {
+        if (!Float.isFinite(speed) || speed <= 0) {
+            throw new IllegalArgumentException("speed must be finite and positive");
+        }
+        return controlProxy(host, secret, ApiConstants.SET_STREAM_SPEED, vhost, app, stream, "speed", speed);
+    }
+
+    private static ServerResponse<Void> controlProxy(String host, String secret, String path, String vhost,
+            String app, String stream, String parameter, Object value) {
+        String body = JSON.toJSONString(Map.of("vhost", vhost, "app", app, "stream", stream, parameter, value));
+        return JSON.parseObject(doApiJson(host, secret, path, body), new TypeReference<ServerResponse<Void>>() {});
+    }
+
     public static String doApi(String host, String secret, String path, Map<String, String> params) {
         Assert.notNull(host, "host is null");
         Assert.notNull(path, "api is null");

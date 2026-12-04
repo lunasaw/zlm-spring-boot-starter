@@ -46,6 +46,10 @@ public interface ZlmHookService {
 
     void onRecordMp4(OnRecordMp4HookParam param, HttpServletRequest request);
 
+    /** Receives a completed HLS TS segment. Existing implementations can opt in. */
+    default void onRecordTs(OnRecordTsHookParam param, HttpServletRequest request) {
+    }
+
     void onProxyAdded(StreamProxyItem param, StreamKey streamKey, HttpServletRequest request);
 
     HookResult onShellLogin(OnShellLoginHookParam param, HttpServletRequest request);
