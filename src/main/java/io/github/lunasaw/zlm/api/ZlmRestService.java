@@ -874,10 +874,14 @@ public class ZlmRestService {
         return controlProxy(host, secret, ApiConstants.PAUSE_STREAM, vhost, app, stream, "pause", pause);
     }
 
-    /** Seek an existing pull proxy to a millisecond offset. The source must support seeking. */
+    /**
+     * Seek an existing pull proxy using the source protocol's position unit.
+     * ZLM's RTSP player interprets this value as whole seconds. A successful result
+     * acknowledges dispatch. The source must support seeking for playback to move.
+     */
     public static ServerResponse<Void> seekStream(String host, String secret, String vhost, String app, String stream, long position) {
         if (position < 0 || position > 0xffffffffL) {
-            throw new IllegalArgumentException("position must be an unsigned 32-bit millisecond offset");
+            throw new IllegalArgumentException("position must be an unsigned 32-bit offset");
         }
         return controlProxy(host, secret, ApiConstants.SEEK_STREAM, vhost, app, stream, "position", position);
     }

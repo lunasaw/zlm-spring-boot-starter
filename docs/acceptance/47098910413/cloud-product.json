@@ -1,0 +1,21 @@
+{
+  "clips": 5,
+  "transition_milliseconds": 45,
+  "after_frames": {
+    "sec": 0,
+    "width": 320,
+    "frames": 4
+  },
+  "exact_boundary_seek": {
+    "sec": 0,
+    "width": 320,
+    "frames": 4
+  },
+  "reverse_seek": {
+    "sec": 1,
+    "width": 320,
+    "frames": 4
+  },
+  "range_http": 206,
+  "invalid_ticket_http": 404
+}

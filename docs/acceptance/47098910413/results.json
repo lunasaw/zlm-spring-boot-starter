@@ -1,0 +1,60 @@
+{
+  "rtsp": {
+    "passed": true,
+    "observed": 10
+  },
+  "http_flv": {
+    "passed": true,
+    "observed": 10
+  },
+  "snapshot": {
+    "passed": true,
+    "observed": 8575
+  },
+  "whep": {
+    "passed": true,
+    "observed": {
+      "status": 201,
+      "delete": 200,
+      "framesDecoded": 37,
+      "width": 320,
+      "height": 180
+    }
+  },
+  "proxy": {
+    "passed": true,
+    "observed": {
+      "packets": 10,
+      "acknowledgements": 4
+    }
+  },
+  "missing_proxy": {
+    "passed": true,
+    "observed": {
+      "code": -500,
+      "msg": "can not find the stream proxy"
+    }
+  },
+  "mp4_boundaries": {
+    "passed": true,
+    "observed": [
+      -0.85,
+      0.05
+    ]
+  },
+  "mp4_seek_speed": {
+    "passed": true,
+    "observed": {
+      "packets": 10,
+      "duration_ms": 3898
+    }
+  },
+  "voglander_node_capabilities": {
+    "passed": true,
+    "observed": {
+      "anonymous_http": 401,
+      "authenticated_capabilities": 73,
+      "search": "pauseStream"
+    }
+  }
+}
