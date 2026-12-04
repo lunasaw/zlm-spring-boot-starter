@@ -93,8 +93,7 @@ public abstract class AbstractZlmHookService implements ZlmHookService {
 
     @Override
     public HookResult onShellLogin(OnShellLoginHookParam param, HttpServletRequest request) {
-        // 默认允许shell登录，子类可以重写此方法实现自定义鉴权逻辑
-        log.info("Shell login attempt from {}:{} with user: {}", param.getIp(), param.getPort(), param.getUserName());
-        return HookResult.SUCCESS();
+        // Applications that support shell access must explicitly authorize the login.
+        return HookResult.Fail();
     }
 }

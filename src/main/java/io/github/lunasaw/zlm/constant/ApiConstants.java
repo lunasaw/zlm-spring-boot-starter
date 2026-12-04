@@ -10,6 +10,9 @@ public class ApiConstants {
 
     /*API基础路径*/
     public static final String API_INDEX = "/index/api";
+    public static final String PAUSE_STREAM = API_INDEX + "/pauseStream";
+    public static final String SEEK_STREAM = API_INDEX + "/seekStream";
+    public static final String SET_STREAM_SPEED = API_INDEX + "/setStreamSpeed";
 
     /*获取服务器api列表*/
     public static final String GET_API_LIST = API_INDEX + "/getApiList";
@@ -81,7 +84,7 @@ public class ApiConstants {
     public static final String GET_MEDIA_INFO = API_INDEX + "/getMediaInfo";
 
     /*获取流信息*/
-    public static final String GET_MP4_RECORD_FILE = API_INDEX + "/getMp4RecordFile";
+    public static final String GET_MP4_RECORD_FILE = API_INDEX + "/getMP4RecordFile";
 
     /*删除录像文件夹*/
     public static final String DELETE_RECORD_DIRECTORY = API_INDEX + "/deleteRecordDirectory";

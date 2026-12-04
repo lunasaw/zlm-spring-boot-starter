@@ -1,0 +1,30 @@
+{
+  "normal": {
+    "frames": 15,
+    "min_marker": 1,
+    "max_marker": 2
+  },
+  "paused": {
+    "frames": 0,
+    "min_marker": null,
+    "max_marker": null
+  },
+  "resumed": {
+    "frames": 13,
+    "min_marker": 3,
+    "max_marker": 4
+  },
+  "before_seek": 4,
+  "seek_landed": 20,
+  "double_speed": {
+    "frames": 39,
+    "min_marker": 20,
+    "max_marker": 24
+  },
+  "checks": {
+    "pause": true,
+    "resume": true,
+    "seek_seconds_rtsp": true,
+    "double_speed": true
+  }
+}

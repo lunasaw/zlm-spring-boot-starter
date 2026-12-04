@@ -1,6 +1,7 @@
 package io.github.lunasaw.zlm.api;
 
 import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
 import com.alibaba.fastjson2.TypeReference;
 import com.luna.common.check.Assert;
 import com.luna.common.file.FileTools;
@@ -761,42 +762,92 @@ public class ZlmRestService {
     // ==================== 批次 E：WebRTC 房间管理 ====================
 
     /**
-     * WebRTC 注册到信令服务器（server_host/server_port/room_id）。
+     * Register a signaling room keeper and return its room key.
+     * Older callers that did not specify SSL retain plain signaling.
      */
     public static ServerResponse<String> addWebrtcRoomKeeper(String host, String secret, Map<String, String> params) {
-        return executeApiCall(host, secret, ApiConstants.ADD_WEBRTC_ROOM_KEEPER, params, new TypeReference<ServerResponse<String>>() {});
+        Map<String, String> request = new HashMap<>(params);
+        request.putIfAbsent("ssl", "0");
+        return convertData(readStructuredResponse(host, secret, ApiConstants.ADD_WEBRTC_ROOM_KEEPER, request),
+                value -> value instanceof JSONObject json ? json.getString("room_key") : asJsonString(value));
     }
 
-    /**
-     * WebRTC 从信令服务器注销（room_key）。
-     */
+    /** WebRTC 从信令服务器注销（room_key）。 */
     public static ServerResponse<String> delWebrtcRoomKeeper(String host, String secret, String roomKey) {
         return executeApiCallWithSingleParam(host, secret, ApiConstants.DEL_WEBRTC_ROOM_KEEPER, "room_key", roomKey,
                 new TypeReference<ServerResponse<String>>() {});
     }
 
-    /**
-     * WebRTC 房间守护者列表。
-     */
+    /** Compatibility view: returns the room keys. Use listWebrtcRoomKeeperDetails for connection metadata. */
     public static ServerResponse<List<String>> listWebrtcRoomKeepers(String host, String secret) {
-        return executeApiCall(host, secret, ApiConstants.LIST_WEBRTC_ROOM_KEEPERS, new HashMap<>(),
-                new TypeReference<ServerResponse<List<String>>>() {});
+        return convertData(readStructuredResponse(host, secret, ApiConstants.LIST_WEBRTC_ROOM_KEEPERS, Map.of()),
+                value -> readIdentifiers(value, "room_key"));
     }
 
-    /**
-     * WebRTC 房间列表。
-     */
+    /** Compatibility view: returns the room IDs. Use listWebrtcRoomDetails for session metadata. */
     public static ServerResponse<List<String>> listWebrtcRooms(String host, String secret) {
-        return executeApiCall(host, secret, ApiConstants.LIST_WEBRTC_ROOMS, new HashMap<>(),
-                new TypeReference<ServerResponse<List<String>>>() {});
+        return convertData(readStructuredResponse(host, secret, ApiConstants.LIST_WEBRTC_ROOMS, Map.of()),
+                value -> readIdentifiers(value, "room_id"));
     }
 
-    /**
-     * WebRTC 代理播放器信息（key）。
-     */
+    public static ServerResponse<List<JSONObject>> listWebrtcRoomKeeperDetails(String host, String secret) {
+        return readObjectList(host, secret, ApiConstants.LIST_WEBRTC_ROOM_KEEPERS, Map.of());
+    }
+
+    public static ServerResponse<List<JSONObject>> listWebrtcRoomDetails(String host, String secret) {
+        return readObjectList(host, secret, ApiConstants.LIST_WEBRTC_ROOMS, Map.of());
+    }
+
+    /** Get WebRTC transport details as a JSON string (the existing SDK return type). */
     public static ServerResponse<String> getWebrtcProxyPlayerInfo(String host, String secret, String key) {
-        return executeApiCallWithSingleParam(host, secret, ApiConstants.GET_WEBRTC_PROXY_PLAYER_INFO, "key", key,
-                new TypeReference<ServerResponse<String>>() {});
+        return convertData(readStructuredResponse(host, secret, ApiConstants.GET_WEBRTC_PROXY_PLAYER_INFO, Map.of("key", key)),
+                ZlmRestService::asJsonString);
+    }
+
+    public static ServerResponse<JSONObject> getWebrtcProxyPlayerDetails(String host, String secret, String key) {
+        return executeApiCall(host, secret, ApiConstants.GET_WEBRTC_PROXY_PLAYER_INFO, new HashMap<>(Map.of("key", key)),
+                new TypeReference<ServerResponse<JSONObject>>() {});
+    }
+
+    private static JSONObject readStructuredResponse(String host, String secret, String api, Map<String, String> params) {
+        return JSON.parseObject(doApi(host, secret, api, new HashMap<>(params)));
+    }
+
+    private static <T> ServerResponse<T> convertData(JSONObject upstream, Function<Object, T> converter) {
+        if (upstream == null) {
+            return null;
+        }
+        ServerResponse<T> result = new ServerResponse<>();
+        result.setCode(upstream.getInteger("code"));
+        if (upstream.containsKey("msg")) {
+            result.setMsg(upstream.getString("msg"));
+        }
+        if (upstream.containsKey("result")) {
+            result.setResult(upstream.getString("result"));
+        }
+        Object value = upstream.get("data");
+        if (value != null) {
+            result.setData(converter.apply(value));
+        }
+        return result;
+    }
+
+    private static String asJsonString(Object value) {
+        return value instanceof String string ? string : JSON.toJSONString(value);
+    }
+
+    private static List<String> readIdentifiers(Object value, String key) {
+        return ((List<?>) value).stream()
+                .map(item -> item instanceof JSONObject json ? json.getString(key) : asJsonString(item)).toList();
+    }
+
+    private static ServerResponse<List<JSONObject>> readObjectList(String host, String secret, String api, Map<String, String> params) {
+        ServerResponse<List<JSONObject>> response = executeApiCall(host, secret, api, new HashMap<>(params),
+                new TypeReference<ServerResponse<List<JSONObject>>>() {});
+        if (response != null && Integer.valueOf(0).equals(response.getCode()) && response.getData() == null) {
+            response.setData(List.of());
+        }
+        return response;
     }
 
     // ==================== 批次 F：WebRTC 交互（SDP 文本 body）====================
@@ -839,16 +890,46 @@ public class ZlmRestService {
      * 搜索 ONVIF 设备（subnet_prefix）。
      */
     public static ServerResponse<List<String>> searchOnvifDevice(String host, String secret, String subnetPrefix) {
-        return executeApiCallWithSingleParam(host, secret, ApiConstants.SEARCH_ONVIF_DEVICE, "subnet_prefix", subnetPrefix,
-                new TypeReference<ServerResponse<List<String>>>() {});
+        return convertData(readStructuredResponse(host, secret, ApiConstants.SEARCH_ONVIF_DEVICE,
+                onvifSearchParams(subnetPrefix, 3000)), value -> readIdentifiers(value, "onvif_url"));
     }
 
-    /**
-     * 获取 ONVIF 设备流地址（onvif_url）。
-     */
+    /** Discover ONVIF devices on the media node's authorized LAN. */
+    public static ServerResponse<List<JSONObject>> discoverOnvifDevices(String host, String secret, String subnetPrefix, int timeoutMs) {
+        return readObjectList(host, secret, ApiConstants.SEARCH_ONVIF_DEVICE, onvifSearchParams(subnetPrefix, timeoutMs));
+    }
+
+    private static Map<String, String> onvifSearchParams(String subnetPrefix, int timeoutMs) {
+        if (timeoutMs < 1 || timeoutMs > 10000) {
+            throw new IllegalArgumentException("timeoutMs must be between 1 and 10000");
+        }
+        Map<String, String> params = new HashMap<>();
+        params.put("timeout_ms", Integer.toString(timeoutMs));
+        if (StringUtils.isNotBlank(subnetPrefix)) {
+            params.put("subnet_prefix", subnetPrefix);
+        }
+        return params;
+    }
+
+    /** 获取 ONVIF 设备流地址（onvif_url）。 */
     public static ServerResponse<String> getOnvifStreamUrl(String host, String secret, String onvifUrl) {
-        return executeApiCallWithSingleParam(host, secret, ApiConstants.GET_ONVIF_STREAM_URL, "onvif_url", onvifUrl,
-                new TypeReference<ServerResponse<String>>() {});
+        return getOnvifStreamUrl(host, secret, onvifUrl, null, null);
+    }
+
+    /** Resolve the RTSP URI for a trusted ONVIF device; credentials are sent in the JSON body. */
+    public static ServerResponse<String> getOnvifStreamUrl(String host, String secret, String onvifUrl, String username, String password) {
+        JSONObject upstream;
+        if (StringUtils.isNotBlank(username)) {
+            String body = JSON.toJSONString(Map.of("onvif_url", onvifUrl, "user_name", username, "passwd", StringUtils.defaultString(password)));
+            upstream = JSON.parseObject(doApiJson(host, secret, ApiConstants.GET_ONVIF_STREAM_URL, body));
+        } else {
+            upstream = readStructuredResponse(host, secret, ApiConstants.GET_ONVIF_STREAM_URL, Map.of("onvif_url", onvifUrl));
+        }
+        ServerResponse<String> response = convertData(upstream, ZlmRestService::asJsonString);
+        if (response != null && Integer.valueOf(0).equals(response.getCode()) && upstream.containsKey("url")) {
+            response.setData(upstream.getString("url"));
+        }
+        return response;
     }
 
     // ==================== 批次 I：鉴权 ====================
@@ -867,6 +948,37 @@ public class ZlmRestService {
      */
     public static ServerResponse<String> logout(String host, String secret) {
         return executeApiCall(host, secret, ApiConstants.LOGOUT, new HashMap<>(), new TypeReference<ServerResponse<String>>() {});
+    }
+
+    /** Pause or resume an existing pull proxy. */
+    public static ServerResponse<Void> pauseStream(String host, String secret, String vhost, String app, String stream, boolean pause) {
+        return controlProxy(host, secret, ApiConstants.PAUSE_STREAM, vhost, app, stream, "pause", pause);
+    }
+
+    /**
+     * Seek an existing pull proxy using the source protocol's position unit.
+     * ZLM's RTSP player interprets this value as whole seconds. A successful result
+     * acknowledges dispatch. The source must support seeking for playback to move.
+     */
+    public static ServerResponse<Void> seekStream(String host, String secret, String vhost, String app, String stream, long position) {
+        if (position < 0 || position > 0xffffffffL) {
+            throw new IllegalArgumentException("position must be an unsigned 32-bit offset");
+        }
+        return controlProxy(host, secret, ApiConstants.SEEK_STREAM, vhost, app, stream, "position", position);
+    }
+
+    /** Change a pull proxy's playback speed. The source must support speed changes. */
+    public static ServerResponse<Void> setStreamSpeed(String host, String secret, String vhost, String app, String stream, float speed) {
+        if (!Float.isFinite(speed) || speed <= 0) {
+            throw new IllegalArgumentException("speed must be finite and positive");
+        }
+        return controlProxy(host, secret, ApiConstants.SET_STREAM_SPEED, vhost, app, stream, "speed", speed);
+    }
+
+    private static ServerResponse<Void> controlProxy(String host, String secret, String path, String vhost,
+            String app, String stream, String parameter, Object value) {
+        String body = JSON.toJSONString(Map.of("vhost", vhost, "app", app, "stream", stream, parameter, value));
+        return JSON.parseObject(doApiJson(host, secret, path, body), new TypeReference<ServerResponse<Void>>() {});
     }
 
     public static String doApi(String host, String secret, String path, Map<String, String> params) {
