@@ -1,0 +1,5 @@
+{"commit": "a962dde", "rooms": {"java_sdk": true, "registered_and_removed": true, "keeper_objects": 1, "server_room_objects": 1}}
+{"onvif_simulator": {"java_sdk": true, "soap_sequence": ["GetDeviceInformation", "GetServices", "GetProfiles", "GetStreamUri"], "rtsp_decoded_frames": 12}}
+{"rtp": "udp", "decoded_frames": 12}
+{"rtp": "tcp_active_sender", "decoded_frames": 12}
+{"rtp": "tcp_passive_sender", "decoded_frames": 12}

@@ -167,9 +167,14 @@ SDK 列表示当前 Starter 补丁中的路径常量覆盖。调用实测仅标�
 
 - WHIP 合成画面推流返回 HTTP 201，浏览器编码 30 帧并发送 91 包，RTSP 出口探到 10 个视频包，关闭会话返回 HTTP 200。详情见 whip.json。
 
-## 第三轮协议模拟
+## 第三轮：官方 PR 制品协议模拟
 
 - 两个官方节点完成 MPEG-PS over RTP UDP 的开收流端口、查登记、发送、接收查询、停止和关闭。接收端 RTSP 出口实测读到 10 个视频包。
 - WebRTC 房间使用两个官方节点的独立 WebSocket 信令，完成注册、两侧列表和注销。房间媒体协商、跨网 NAT 和外网互通仍待测。WHIP 和 WHEP 的独立媒体数据面在上一轮通过。
 - ONVIF 模拟摄像头返回 GetDeviceInformation、GetServices、GetProfiles、GetStreamUri，官方节点解析出预期 RTSP URI。WS-Discovery 验证了无设备时返回空结果。实体发现、认证兼容与硬件推流仍待验证。
 - 样本均为回环合成视频。RTP 测试不能代替实体国标设备的 SIP 信令、对讲和组播验收。
+原始结果见 [protocol-simulations.json](protocol-simulations.json)，回环复现入口为 [protocols.py](protocols.py)。
+
+## 第四轮：主线协议补测
+
+[补充报告与可复现实验](protocol-lab/README.md)记录了 ZLMediaKit 主线构建 a962dde 的 RTP UDP/TCP、RTP 多路复用、SRT 推流、WebRTC 房间信令与 ONVIF 模拟设备结果，并解释与本页官方 PR 制品的边界。
