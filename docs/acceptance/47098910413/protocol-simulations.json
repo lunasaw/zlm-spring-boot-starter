@@ -1,0 +1,41 @@
+{
+  "rtp": {
+    "stream": "MPEG-PS / RTP UDP",
+    "packets_at_rtsp_sink": 10,
+    "lifecycle": [
+      "open",
+      "list",
+      "send",
+      "getRtpInfo",
+      "stop",
+      "close"
+    ]
+  },
+  "webrtc_rooms": {
+    "transport": "local WebSocket signaling",
+    "operations": [
+      "register",
+      "list keepers",
+      "list rooms",
+      "delete"
+    ],
+    "removed": true
+  },
+  "onvif": {
+    "soap_simulation": {
+      "operations": [
+        "GetDeviceInformation",
+        "GetServices",
+        "GetProfiles",
+        "GetStreamUri"
+      ],
+      "code": 0,
+      "uri_matched": true,
+      "error": null
+    },
+    "discovery_no_device": {
+      "code": 0,
+      "count": 0
+    }
+  }
+}
