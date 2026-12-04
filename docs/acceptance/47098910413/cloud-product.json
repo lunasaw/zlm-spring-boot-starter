@@ -1,8 +1,8 @@
 {
   "clips": 5,
-  "transition_milliseconds": 60,
+  "transition_milliseconds": 45,
   "after_frames": {
-    "sec": 0.004428,
+    "sec": 0,
     "width": 320,
     "frames": 4
   },
@@ -12,9 +12,9 @@
     "frames": 4
   },
   "reverse_seek": {
-    "sec": 1.002689,
+    "sec": 1,
     "width": 320,
-    "frames": 8
+    "frames": 4
   },
   "range_http": 206,
   "invalid_ticket_http": 404
