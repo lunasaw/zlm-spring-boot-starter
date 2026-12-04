@@ -355,6 +355,12 @@ public class ZlmHookController {
         return handleAsyncHookEventWithRequest("onRecordMp4", param, request, zlmHookService::onRecordMp4);
     }
 
+    @PostMapping(value = "/on_record_ts", produces = "application/json;charset=UTF-8")
+    @Operation(summary = "HLS TS 分片录制完成")
+    public HookResult onRecordTs(@RequestBody OnRecordTsHookParam param, HttpServletRequest request) {
+        return handleAsyncHookEventWithRequest("onRecordTs", param, request, zlmHookService::onRecordTs);
+    }
+
     /**
      * shell登录鉴权，ZLMediaKit提供简单的telnet调试方式
      * 使用telnet 127.0.0.1 9000能进入MediaServer进程的shell界面
@@ -364,12 +370,12 @@ public class ZlmHookController {
      * @return 鉴权结果，code为0代表允许登录telnet
      */
     @ResponseBody
-    @PostMapping(value = "/`on_shell_login`", produces = "application/json;charset=UTF-8")
+    @PostMapping(value = {"/on_shell_login", "/`on_shell_login`"}, produces = "application/json;charset=UTF-8")
     @Operation(summary = "Shell登录鉴权事件", description = "telnet终端登录鉴权，ZLMediaKit提供简单的telnet调试方式")
     @ApiResponse(responseCode = "200", description = "鉴权成功",
             content = @Content(schema = @Schema(implementation = HookResult.class)))
     public HookResult onShellLogin(
             @Parameter(description = "Shell登录鉴权参数") @RequestBody OnShellLoginHookParam param, HttpServletRequest request) {
-        return handleSyncHookEventWithRequest("onShellLogin", param, request, zlmHookService::onShellLogin);
+        return zlmHookService.onShellLogin(param, request);
     }
 }
