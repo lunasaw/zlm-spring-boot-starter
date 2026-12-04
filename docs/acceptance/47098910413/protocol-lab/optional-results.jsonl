@@ -1,0 +1,2 @@
+{"rtp_multiplex": {"decoded_frames_per_ssrc": [12, 12], "receiving_udp_ports": 1}}
+{"srt_publish": {"decoded_rtsp_frames": 12}}

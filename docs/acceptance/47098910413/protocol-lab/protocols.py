@@ -34,16 +34,16 @@ def process(args, **kw):
             except subprocess.TimeoutExpired: p.kill(); p.wait()
 
 class Node:
-    def __init__(self, path, stack):
+    def __init__(self, path, stack, enable_srt=False):
         path.mkdir()
-        self.http,self.rtsp,self.rtmp,self.signal,self.rtc=[port() for _ in range(5)]
+        self.http,self.rtsp,self.rtmp,self.signal,self.rtc,self.srt=[port() for _ in range(6)]
         cfg=configparser.ConfigParser(interpolation=None)
         cfg.optionxform=str
         cfg.read_dict({
             'api':{'secret':SECRET},'general':{'listen_ip':IP,'mediaServerId':path.name},
             'http':{'port':self.http,'sslport':0},'rtsp':{'port':self.rtsp,'sslport':0},
             'rtmp':{'port':self.rtmp,'sslport':0},'rtc':{'signalingPort':self.signal,'signalingSslPort':0,'port':self.rtc,'tcpPort':self.rtc},
-            'rtp_proxy':{'port':0},'shell':{'port':0},'hook':{'enable':0},'srt':{'port':0}})
+            'rtp_proxy':{'port':0},'shell':{'port':0},'hook':{'enable':0},'srt':{'port':self.srt if enable_srt else 0}})
         with (path/'config.ini').open('w') as f: cfg.write(f)
         log=stack.enter_context((path/'node.log').open('w'))
         stack.enter_context(process([str(BIN),'-c',str(path/'config.ini'),'-t','2','--affinity=0','--log-dir',str(path/'logs')],cwd=path,stdout=log,stderr=subprocess.STDOUT))
@@ -145,11 +145,12 @@ def onvif(a):
             server.shutdown()
             thread.join()
 
-with tempfile.TemporaryDirectory() as td, contextlib.ExitStack() as stack:
-    a,b=[Node(pathlib.Path(td)/n,stack) for n in ('source','sink')]
-    stack.enter_context(process(['ffmpeg','-nostdin','-v','error','-re','-f','lavfi','-i','testsrc2=size=320x180:rate=15','-c:v','libx264','-threads','1','-g','15','-tune','zerolatency','-f','flv',f'rtmp://{IP}:{a.rtmp}/live/source'],stderr=subprocess.DEVNULL))
-    eventually(lambda:a.ok('getMediaList',app='live',stream='source').get('data'))
-    print(json.dumps({'commit':a.version,'rooms':room(a,b)},ensure_ascii=False),flush=True)
-    print(json.dumps({'onvif_simulator':onvif(a)}),flush=True)
-    for mode in ('udp','tcp_active_sender','tcp_passive_sender'):
-        print(json.dumps({'rtp':mode,'decoded_frames':rtp(a,b,mode)}),flush=True)
+if __name__ == '__main__':
+    with tempfile.TemporaryDirectory() as td, contextlib.ExitStack() as stack:
+        a,b=[Node(pathlib.Path(td)/n,stack) for n in ('source','sink')]
+        stack.enter_context(process(['ffmpeg','-nostdin','-v','error','-re','-f','lavfi','-i','testsrc2=size=320x180:rate=15','-c:v','libx264','-threads','1','-g','15','-tune','zerolatency','-f','flv',f'rtmp://{IP}:{a.rtmp}/live/source'],stderr=subprocess.DEVNULL))
+        eventually(lambda:a.ok('getMediaList',app='live',stream='source').get('data'))
+        print(json.dumps({'commit':a.version,'rooms':room(a,b)},ensure_ascii=False),flush=True)
+        print(json.dumps({'onvif_simulator':onvif(a)}),flush=True)
+        for mode in ('udp','tcp_active_sender','tcp_passive_sender'):
+            print(json.dumps({'rtp':mode,'decoded_frames':rtp(a,b,mode)}),flush=True)
