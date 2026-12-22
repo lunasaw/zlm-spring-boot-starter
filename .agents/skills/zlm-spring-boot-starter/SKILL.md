@@ -15,11 +15,11 @@ description: 用于 ZLMediaKit Starter 的 REST 封装、Hook 回调、节点选
 
 ## 独立验收与交接
 
-1. 使用隔离 Maven 本地仓库或明确版本的测试制品。先安装本轮 Starter，再确认[独立测试工程](../../../zlm-spring-boot-starter-test/pom.xml)解析到相同版本、相同制品。示例中两条命令使用同一空目录作为 Maven 缓存，首次运行需要下载依赖。
+1. 使用隔离 Maven 本地仓库或明确版本的测试制品。先安装本轮 Starter，再确认[独立测试工程](../../../zlm-spring-boot-starter-test/pom.xml)解析到相同版本、相同制品。示例中两条命令使用同一空目录作为 Maven 缓存，首次运行需要下载依赖。仅本地隔离安装跳过发布签名，不部署、不修改发布配置。
 
    ```sh
    cache=$(mktemp -d)
-   mvn -B -Dmaven.repo.local="$cache" -DskipTests install
+   mvn -B -Dmaven.repo.local="$cache" -Dgpg.skip=true -DskipTests install
    mvn -B -Dmaven.repo.local="$cache" -f zlm-spring-boot-starter-test/pom.xml -Dtest=ApiCoverageTest test
    ```
 
