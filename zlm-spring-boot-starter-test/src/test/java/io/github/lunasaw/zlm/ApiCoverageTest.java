@@ -40,7 +40,7 @@ public class ApiCoverageTest {
             // FFmpeg
             "addFFmpegSource", "delFFmpegSource", "listFFmpegSource",
             // 录制
-            "getMp4RecordFile", "deleteRecordDirectory", "startRecord", "setRecordSpeed",
+            "getMP4RecordFile", "deleteRecordDirectory", "startRecord", "setRecordSpeed",
             "seekRecordStamp", "stopRecord", "isRecording", "getMp4RecordSummary", "startRecordTask",
             // 截图
             "getSnap", "deleteSnapDirectory",

@@ -1,12 +1,14 @@
-name: Deploy Javadoc
+name: CD - Publish Javadoc
 
 on:
-  push:
-    branches:
-      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/master'
     environment: dep # 注意环境
     runs-on: ubuntu-latest
     steps:
