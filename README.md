@@ -31,6 +31,10 @@ API进行了完整封装，并提供了Hook事件处理机制，支持集群化�
 - 📖 **API文档集成**: 集成OpenAPI/Swagger，自动生成API文档
 - 🔄 **自动数据库类型检测**: 支持多种数据库的自动检测和适配
 
+## 构建与发布
+
+PR 和推送 `master` 时，[CI](.github/workflows/maven-build.yml) 仅构建并在本地验证接口清单。发布前核对授权、版本、提交及其检查结果。在 GitHub Actions 选择 `master` 后，分别手动运行 [CD - Publish Maven packages](.github/workflows/maven-publish.yml) 或 [CD - Publish Javadoc](.github/workflows/publish-javadoc.yml)。制品工作流发布到 Maven Central 和 GitHub Packages。
+
 ## 系统要求
 
 - Java 17+
