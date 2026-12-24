@@ -7,6 +7,13 @@ description: 用于 ZLMediaKit Starter 的 REST 封装、Hook 回调、节点选
 
 按[公共协作流程](../contract-collaboration/SKILL.md)明确调用方向，核对[接口目录](../../../docs/ZLMediaKit-Api.md)和[本仓配置](../../../README.md)。从仓库根工作，使用 JDK 17 与 Maven。
 
+## 新环境依赖与基线
+
+配合 `$voglander-workflow` 的公共预检，在本仓全新环境中按需补齐以下本仓专属依赖：
+
+- **构建与校验**：JDK 17+、Maven 3.9+；仅涉及 REST/Hook 的 HTTP 接口或 JSON Mock 评审时按 `$voglander-workflow` 补齐 `apifox-cli@2.2.12` 与鉴权。
+- **离线基线命令**：使用隔离本地 Maven 缓存安装本轮 Starter（`-Dgpg.skip=true -DskipTests install`）并在 [独立测试工程](../../../zlm-spring-boot-starter-test/pom.xml) 运行 `ApiCoverageTest` 与受影响的隔离用例；默认不启动真实 ZLM、FFmpeg、推流或外部平台。
+
 ## 契约与实现
 
 - 区分平台调用 Starter、Starter 请求媒体节点、媒体节点反向发送 Hook。HTTP 和 JSON Mock 先在 Apifox 评审。记录版本、路径、方法、参数编码、状态码、业务错误、超时、重试、回调应答及写后查询。使用合成节点、流标识与脱敏地址，原始密钥和真实流地址不得入库。
