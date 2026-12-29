@@ -15,16 +15,16 @@ SDK 列表示当前 Starter 补丁中的路径常量覆盖。调用实测仅标�
 | /index/api/addProbe | 有 | 有 | 有 | — | 有 | 内部或管理员操作，按对象授权 | 已注册，未运行该操作 |
 | /index/api/addStreamProxy | 有 | 有 | 有 | 有 | 有 | 经授权的业务操作 | 拉流代理创建 |
 | /index/api/addStreamPusherProxy | 有 | 有 | 有 | 有 | 有 | 经授权的业务操作 | 已注册，未运行该操作 |
-| /index/api/addWebrtcRoomKeeper | 有 | 有 | 有 | — | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
+| /index/api/addWebrtcRoomKeeper | 有 | 有 | 有 | — | 有 | 协议管理或设备发现，按角色授权 | 回环 WebSocket 房间注册 |
 | /index/api/broadcastMessage | 有 | 有 | 有 | 有 | 有 | 内部或管理员操作，按对象授权 | 已注册，未运行该操作 |
-| /index/api/closeRtpServer | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
+| /index/api/closeRtpServer | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 回环 RTP 接收端关闭 |
 | /index/api/close_stream | 有 | 有 | 有 | 有 | 有 | 内部或管理员操作，按对象授权 | 已注册，未运行该操作 |
 | /index/api/close_streams | 有 | 有 | 有 | 有 | 有 | 内部或管理员操作，按对象授权 | 已注册，未运行该操作 |
 | /index/api/connectRtpServer | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
 | /index/api/delFFmpegSource | 有 | 有 | 有 | 有 | 有 | 内部或管理员操作，按对象授权 | 已注册，未运行该操作 |
 | /index/api/delStreamProxy | 有 | 有 | 有 | 有 | 有 | 经授权的业务操作 | 拉流代理删除 |
 | /index/api/delStreamPusherProxy | 有 | 有 | 有 | 有 | 有 | 经授权的业务操作 | 已注册，未运行该操作 |
-| /index/api/delWebrtcRoomKeeper | 有 | 有 | 有 | — | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
+| /index/api/delWebrtcRoomKeeper | 有 | 有 | 有 | — | 有 | 协议管理或设备发现，按角色授权 | 回环 WebSocket 房间注销 |
 | /index/api/deleteRecordDirectory | 有 | 有 | 有 | 有 | 有 | 内部或管理员操作，按对象授权 | 已注册，未运行该操作 |
 | /index/api/deleteSnapDirectory | 有 | 有 | 有 | 有 | 有 | 内部或管理员操作，按对象授权 | 已注册，未运行该操作 |
 | /index/api/delete_webrtc | 有 | 有 | 有 | 有 | 有 | 协议入口，受发布/播放授权及会话控制 | 关闭 WHEP 会话 |
@@ -39,12 +39,12 @@ SDK 列表示当前 Starter 补丁中的路径常量覆盖。调用实测仅标�
 | /index/api/getMp4RecordSummary | — | — | — | — | 有 | 兼容路径，本构建及源码未注册 | 未运行 |
 | /index/api/getProxyInfo | 有 | 有 | 有 | 有 | 有 | 经授权的业务操作 | 已注册，未运行该操作 |
 | /index/api/getProxyPusherInfo | 有 | 有 | 有 | 有 | 有 | 经授权的业务操作 | 已注册，未运行该操作 |
-| /index/api/getRtpInfo | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
+| /index/api/getRtpInfo | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 回环 RTP 接收端在线状态 |
 | /index/api/getServerConfig | 有 | 有 | 有 | 有 | 有 | 内部或管理员操作，按对象授权 | 已注册，未运行该操作 |
 | /index/api/getSnap | 有 | 有 | 有 | 有 | 有 | 内部或管理员操作，按对象授权 | 生成 JPEG |
 | /index/api/getStatistic | 有 | 有 | 有 | 有 | 有 | 经授权的节点或流查询 | 已注册，未运行该操作 |
 | /index/api/getStorageSpace | — | — | — | — | 有 | 兼容路径，本构建及源码未注册 | 未运行 |
-| /index/api/getStreamUrl | 有 | 有 | 有 | — | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
+| /index/api/getStreamUrl | 有 | 有 | 有 | — | 有 | 协议管理或设备发现，按角色授权 | ONVIF SOAP 协议模拟取得 RTSP URI |
 | /index/api/getThreadsLoad | 有 | 有 | 有 | 有 | 有 | 经授权的节点或流查询 | 已注册，未运行该操作 |
 | /index/api/getWebrtcProxyPlayerInfo | 有 | 有 | 有 | — | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
 | /index/api/getWorkThreadsLoad | 有 | 有 | 有 | 有 | 有 | 经授权的节点或流查询 | 已注册，未运行该操作 |
@@ -54,21 +54,21 @@ SDK 列表示当前 Starter 补丁中的路径常量覆盖。调用实测仅标�
 | /index/api/kick_sessions | 有 | 有 | 有 | 有 | 有 | 内部或管理员操作，按对象授权 | 已注册，未运行该操作 |
 | /index/api/listFFmpegSource | 有 | 有 | 有 | 有 | 有 | 内部或管理员操作，按对象授权 | 已注册，未运行该操作 |
 | /index/api/listRtpSender | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
-| /index/api/listRtpServer | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
+| /index/api/listRtpServer | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 回环 RTP 接收端登记与清理 |
 | /index/api/listStreamProxy | 有 | 有 | 有 | 有 | 有 | 经授权的业务操作 | 已注册，未运行该操作 |
 | /index/api/listStreamPusherProxy | 有 | 有 | 有 | 有 | 有 | 经授权的业务操作 | 已注册，未运行该操作 |
-| /index/api/listWebrtcRoomKeepers | 有 | 有 | 有 | — | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
-| /index/api/listWebrtcRooms | 有 | 有 | 有 | — | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
+| /index/api/listWebrtcRoomKeepers | 有 | 有 | 有 | — | 有 | 协议管理或设备发现，按角色授权 | 回环注册状态 |
+| /index/api/listWebrtcRooms | 有 | 有 | 有 | — | 有 | 协议管理或设备发现，按角色授权 | 回环房间列表 |
 | /index/api/loadMP4File | 有 | 有 | 有 | 有 | 有 | 内部或管理员操作，按对象授权 | 单文件 RTSP 点播 |
 | /index/api/login | 有 | 有 | 有 | — | 有 | 内部或管理员操作，按对象授权 | 已注册，未运行该操作 |
 | /index/api/logout | 有 | 有 | 有 | — | 有 | 内部或管理员操作，按对象授权 | 已注册，未运行该操作 |
-| /index/api/openRtpServer | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
+| /index/api/openRtpServer | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 回环 MPEG-PS/RTP UDP 实测 |
 | /index/api/openRtpServerMultiplex | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
 | /index/api/pauseRtpCheck | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
 | /index/api/pauseStream | 有 | 有 | 有 | — | 有 | 经授权的业务操作 | RTSP 代理解码帧实测 |
 | /index/api/restartServer | 有 | 有 | 有 | 有 | 有 | 内部或管理员操作，按对象授权 | 已注册，未运行该操作 |
 | /index/api/resumeRtpCheck | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
-| /index/api/searchOnvifDevice | 有 | 有 | 有 | — | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
+| /index/api/searchOnvifDevice | 有 | 有 | 有 | — | 有 | 协议管理或设备发现，按角色授权 | 无实体设备时正常返回空结果 |
 | /index/api/seekRecordStamp | 有 | 有 | 有 | 有 | 有 | 经授权的业务操作 | 单文件 seek |
 | /index/api/seekStream | 有 | 有 | 有 | — | 有 | 经授权的业务操作 | RTSP 代理解码帧实测 |
 | /index/api/setRecordSpeed | 有 | 有 | 有 | 有 | 有 | 经授权的业务操作 | 单文件倍速回执 |
@@ -80,12 +80,12 @@ SDK 列表示当前 Starter 补丁中的路径常量覆盖。调用实测仅标�
 | /index/api/startMultiMp4Publish | — | — | — | — | 有 | 兼容路径，本构建及源码未注册 | 未运行 |
 | /index/api/startRecord | 有 | 有 | 有 | 有 | 有 | 经授权的业务操作 | MP4 分段录制 |
 | /index/api/startRecordTask | 有 | 有 | 有 | 有 | 有 | 经授权的业务操作 | 已注册，未运行该操作 |
-| /index/api/startSendRtp | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
+| /index/api/startSendRtp | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 回环 MPEG-PS/RTP UDP 实际传输 |
 | /index/api/startSendRtpPassive | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
 | /index/api/startSendRtpTalk | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
 | /index/api/stopMultiMp4Publish | — | — | — | — | 有 | 兼容路径，本构建及源码未注册 | 未运行 |
 | /index/api/stopRecord | 有 | 有 | 有 | 有 | 有 | 经授权的业务操作 | 停止录制 |
-| /index/api/stopSendRtp | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
+| /index/api/stopSendRtp | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 回环 RTP 发送端停止 |
 | /index/api/updateRtpServerSSRC | 有 | 有 | 有 | 有 | 有 | 协议管理或设备发现，按角色授权 | 已注册，未运行该操作 |
 | /index/api/version | 有 | 有 | 有 | 有 | 有 | 经授权的节点或流查询 | 节点版本 |
 | /index/api/webrtc | 有 | 有 | 有 | 有 | 有 | 协议入口，受发布/播放授权及会话控制 | 已注册，未运行该操作 |
@@ -167,6 +167,14 @@ SDK 列表示当前 Starter 补丁中的路径常量覆盖。调用实测仅标�
 
 - WHIP 合成画面推流返回 HTTP 201，浏览器编码 30 帧并发送 91 包，RTSP 出口探到 10 个视频包，关闭会话返回 HTTP 200。详情见 whip.json。
 
-## 第三轮：主线协议补测
+## 第三轮：官方 PR 制品协议模拟
 
-[补充报告与可复现实验](protocol-lab/README.md)记录了 ZLMediaKit 主线构建 a962dde 的 RTP UDP/TCP、WebRTC 房间信令与 ONVIF 模拟设备结果，并解释与本页官方 PR 制品的边界。
+- 两个官方节点完成 MPEG-PS over RTP UDP 的开收流端口、查登记、发送、接收查询、停止和关闭。接收端 RTSP 出口实测读到 10 个视频包。
+- WebRTC 房间使用两个官方节点的独立 WebSocket 信令，完成注册、两侧列表和注销。房间媒体协商、跨网 NAT 和外网互通仍待测。WHIP 和 WHEP 的独立媒体数据面在上一轮通过。
+- ONVIF 模拟摄像头返回 GetDeviceInformation、GetServices、GetProfiles、GetStreamUri，官方节点解析出预期 RTSP URI。WS-Discovery 验证了无设备时返回空结果。实体发现、认证兼容与硬件推流仍待验证。
+- 样本均为回环合成视频。RTP 测试不能代替实体国标设备的 SIP 信令、对讲和组播验收。
+原始结果见 [protocol-simulations.json](protocol-simulations.json)，回环复现入口为 [protocols.py](protocols.py)。
+
+## 第四轮：主线协议补测
+
+[补充报告与可复现实验](protocol-lab/README.md)记录了 ZLMediaKit 主线构建 a962dde 的 RTP UDP/TCP、RTP 多路复用、SRT 推流、WebRTC 房间信令与 ONVIF 模拟设备结果，并解释与本页官方 PR 制品的边界。
